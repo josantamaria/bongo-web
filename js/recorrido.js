@@ -1,6 +1,7 @@
 // Recorrido por la casa: se abre la puerta y se pasa de una habitación a otra.
 // El aspecto lo controla el CSS según las clases de #inicio:
-//   "in" = ya se entró, "z z0".."z z5" = habitación a la vista.
+//   "in" = ya se entró, "z z0".."z z5" = habitación a la vista,
+//   "ya" = ya se abrió la puerta una vez o se eligió algo: se muestra el total.
 (() => {
   const raiz = document.getElementById('inicio');
   const escena = raiz.querySelector('.sg');
@@ -20,6 +21,7 @@
   function mostrar(n) {
     adentro = true;
     cuarto = n;
+    raiz.classList.add('ya'); // desde aquí se ve la barra con el total
     pintar();
     // En celular, deja la habitación a la vista.
     if (window.innerWidth <= 860) escena.scrollIntoView({ block: 'start' });
