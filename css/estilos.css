@@ -212,6 +212,7 @@ button.tb{cursor:pointer}
 .g>a{color:inherit;text-decoration:none;display:flex;flex-direction:column;gap:6px}
 .im{position:relative;margin-bottom:10px;border-radius:var(--rc);overflow:hidden}
 .g .im svg{margin:0;border-radius:0;transform:none!important}
+.r:not(.ya) .tot{display:none}
 .tot{position:sticky;top:0;bottom:0;z-index:6;background:#0c2d28;color:#fff}
 .tot .w{display:flex;align-items:center;gap:22px;padding-top:12px;padding-bottom:12px}
 .tot p{display:flex;align-items:baseline;gap:10px;white-space:nowrap}

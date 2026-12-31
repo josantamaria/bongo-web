@@ -47,6 +47,7 @@
       const cambio = el.dataset.accion === 'mas' ? 1 : -1;
       visitas = Math.min(MAX_VISITAS, Math.max(MIN_VISITAS, visitas + cambio));
     }
+    raiz.classList.add('ya');
     pintar();
   });
 
