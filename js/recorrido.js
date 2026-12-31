@@ -12,7 +12,9 @@
   let reloj;
 
   function pintar() {
-    raiz.className = 'r' + (adentro ? ' in' : '') + (cuarto >= 0 ? ` z z${cuarto}` : '');
+    raiz.classList.toggle('in', adentro);
+    raiz.classList.toggle('z', cuarto >= 0);
+    for (let n = 0; n < CUARTOS; n++) raiz.classList.toggle('z' + n, n === cuarto);
   }
 
   function mostrar(n) {
@@ -50,6 +52,6 @@
     const el = e.target.closest('[data-cuarto], [data-accion]');
     if (!el) return;
     if (el.dataset.cuarto !== undefined) irA(Number(el.dataset.cuarto));
-    else acciones[el.dataset.accion]();
+    else acciones[el.dataset.accion]?.(); // "mas" y "menos" son de extras.js
   });
 })();
