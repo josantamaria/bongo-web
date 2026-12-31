@@ -8,7 +8,7 @@ Es una página estática, sin instalación ni compilación. Para verla, abre `in
 
 - `index.html`: textos, secciones e ilustraciones. Cada sección empieza con un comentario, por ejemplo `<!-- Plan y precio -->`.
 - `css/estilos.css`: colores, letras, tamaños y animaciones.
-- `js/casa.js`: abre la casa y cambia de habitación.
+- `js/recorrido.js`: abre la puerta y pasa de una habitación a otra.
 
 ## Pendiente antes de publicar
 

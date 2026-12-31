@@ -1,21 +1,22 @@
-// Abre la casa y muestra cada habitación.
+// Recorrido por la casa: se abre la puerta y se pasa de una habitación a otra.
 // El aspecto lo controla el CSS según las clases de #inicio:
-//   "in" = casa abierta, "z z0".."z z5" = habitación a la vista.
+//   "in" = ya se entró, "z z0".."z z5" = habitación a la vista.
 (() => {
   const raiz = document.getElementById('inicio');
   const escena = raiz.querySelector('.sg');
   const CUARTOS = 6;
-  const ESPERA_TECHO = 1500; // ms que tarda en levantarse el techo
+  const ESPERA_ENTRADA = 1000; // ms que tarda en abrirse la puerta de la calle
 
-  let abierta = false;
+  let adentro = false;
   let cuarto = -1;
   let reloj;
 
   function pintar() {
-    raiz.className = 'r' + (abierta ? ' in' : '') + (cuarto >= 0 ? ` z z${cuarto}` : '');
+    raiz.className = 'r' + (adentro ? ' in' : '') + (cuarto >= 0 ? ` z z${cuarto}` : '');
   }
 
   function mostrar(n) {
+    adentro = true;
     cuarto = n;
     pintar();
     // En celular, deja la habitación a la vista.
@@ -24,21 +25,23 @@
 
   function irA(n) {
     clearTimeout(reloj);
-    if (abierta) return mostrar(n);
-    abierta = true;
+    if (adentro) return mostrar(n);
+    adentro = true;
     pintar();
-    reloj = setTimeout(() => mostrar(n), ESPERA_TECHO);
+    reloj = setTimeout(() => mostrar(n), ESPERA_ENTRADA);
   }
 
-  function verCasa() {
+  // Entra por la sala o, si ya se está adentro, vuelve a la entrada.
+  function entrarOSalir() {
+    if (!adentro) return irA(0);
     clearTimeout(reloj);
-    abierta = true;
+    adentro = false;
     cuarto = -1;
     pintar();
   }
 
   const acciones = {
-    casa: verCasa,
+    casa: entrarOSalir,
     anterior: () => irA((cuarto + CUARTOS - 1) % CUARTOS),
     siguiente: () => irA((cuarto + 1) % CUARTOS),
   };
